@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Purrfect Pet: Virtual Cat — Free Virtual Pet Game</title>
+    <!-- Google tag (gtag.js) - Google Analytics 4, property "Purrfect Pet" -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TK423TB2L7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TK423TB2L7');
+    </script>
+    <meta name="description" content="Purrfect Pet is a free virtual pet game! Feed, bathe, play and care for Milo, the cute orange-white kitten. 1000 levels, 5 mini-games, dress-up and coins. Play free in your browser — no download, no sign-in!">
+    <meta name="keywords" content="virtual pet game, my pet cat, cat game, virtual cat, free pet game, kids game, Milo, Purrfect Pet">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://purrfect-pet.netlify.app/">
+    <meta property="og:title" content="Purrfect Pet: Virtual Cat — Free Virtual Pet Game">
+    <meta property="og:description" content="Purrfect Pet is a free virtual pet game! Feed, bathe, play and care for Milo, the cute orange-white kitten. 1000 levels, 5 mini-games, dress-up and coins. Play free in your browser — no download, no sign-in!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://purrfect-pet.netlify.app/">
+    <meta property="og:image" content="https://purrfect-pet.netlify.app/purrfect-pet-icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Purrfect Pet: Virtual Cat — Free Virtual Pet Game">
+    <meta name="twitter:description" content="Purrfect Pet is a free virtual pet game! Feed, bathe, play and care for Milo, the cute orange-white kitten. 1000 levels, 5 mini-games, dress-up and coins. Play free in your browser — no download, no sign-in!">
+    <meta name="twitter:image" content="https://purrfect-pet.netlify.app/purrfect-pet-icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Baloo 2", "Segoe UI", system-ui, sans-serif;
+        background: linear-gradient(180deg, #7ecbf2 0%, #bde7fd 55%, #fff3b0 100%);
+        min-height: 100vh; min-height: 100dvh;
+        color: #21374d;
+        overflow-x: hidden;
+      }
+      button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+      button, [role="button"] { min-height: 44px; }
+
+      #frame {
+        max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+        background: linear-gradient(180deg, #aee3fc 0%, #d8f3ff 40%, #fef6cf 100%);
+        position: relative; overflow: hidden;
+        box-shadow: 0 0 40px rgba(33,55,77,.25);
+        display: flex; flex-direction: column;
+      }
+
+      /* ---------- top utility bar ---------- */
+      #topbar {
+        display: flex; align-items: center; gap: 6px;
+        padding: 8px 10px; z-index: 30; position: relative;
+      }
+      .tbtn {
+        min-width: 44px; min-height: 44px; border-radius: 999px;
+        background: #ffffff; box-shadow: 0 3px 0 rgba(33,55,77,.18);
+        font-size: 20px; display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 800; padding: 0 10px;
+      }
+      .tbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(33,55,77,.18); }
+      #coinPill {
+        margin-inline-start: auto; background: #ffd93d; border-radius: 999px;
+        padding: 6px 14px; font-weight: 800; font-size: 18px;
+        box-shadow: 0 3px 0 rgba(146,104,0,.35); display: flex; align-items: center; gap: 6px;
+      }
+      #langBtn { font-size: 15px; }
+
+      /* ---------- screens ---------- */
+      .screen { display: none; flex: 1; flex-direction: column; padding: 4px 14px 22px; position: relative; }
+      .screen.active { display: flex; }
+      .scrTitle {
+        text-align: center; font-size: 30px; font-weight: 800; margin: 2px 0 10px;
+        color: #ff7b1c; text-shadow: 0 2px 0 #fff, 0 4px 0 rgba(33,55,77,.12);
+        letter-spacing: .5px;
+      }
+      .backRow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+      .backBtn {
+        background: #fff; border-radius: 999px; padding: 6px 16px; font-weight: 800; font-size: 16px;
+        box-shadow: 0 3px 0 rgba(33,55,77,.18); min-height: 44px;
+      }
+
+      /* ---------- splash ---------- */
+      #scr-splash { align-items: center; justify-content: center; text-align: center; padding-top: 22px; }
+      .logoBadge {
+        width: 186px; height: 186px; border-radius: 50%; flex: none; position: relative;
+        background: conic-gradient(from 210deg, #ff595e, #ff924c, #ffca3a, #8ac926, #2ec4b6, #1982c4, #6a4c93, #ff5d8f, #ff595e);
+        padding: 7px; box-shadow: 0 12px 26px rgba(33,55,77,.30), inset 0 0 0 4px rgba(255,255,255,.55);
+        animation: bouncey 2s ease-in-out infinite;
+      }
+      .logoBadge::after {
+        content: "🐾"; position: absolute; right: -4px; bottom: 8px; z-index: 2;
+        width: 54px; height: 54px; border-radius: 50%; background: #fff;
+        display: flex; align-items: center; justify-content: center; font-size: 29px;
+        box-shadow: 0 4px 10px rgba(33,55,77,.28);
+      }
+      .logoFace {
+        width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative;
+        background: radial-gradient(circle at 50% 32%, #fff8ec, #ffe0ae);
+        box-shadow: inset 0 0 0 5px #fff;
+      }
+      .logoFace svg { position: absolute; width: 162%; height: 162%; left: -31%; top: -10%; }
+      .logoText { line-height: .95; margin: 14px 0 2px; }
+      .logoText .l1 { font-size: 58px; font-weight: 800; letter-spacing: 1px; }
+      .logoText .l2 { font-size: 46px; font-weight: 800; letter-spacing: 14px; margin-inline-start: 14px; }
+      .logoText span { display: inline-block; animation: bob 1.6s ease-in-out infinite; text-shadow: 0 2px 0 #fff, 0 5px 0 rgba(33,55,77,.14); }
+      @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg);} 50% { transform: translateY(-7px) rotate(2deg);} }
+      .c1{color:#ff595e}.c2{color:#ff924c}.c3{color:#ffca3a}.c4{color:#8ac926}.c5{color:#1982c4}.c6{color:#6a4c93}.c7{color:#ff5d8f}.c8{color:#2ec4b6}
+      .tagline { font-size: 19px; font-weight: 700; color: #33617f; margin: 8px 0 4px; }
+      .bigPlay {
+        margin-top: 18px; background: #58cc02; color: #fff; font-size: 30px; font-weight: 800;
+        padding: 14px 58px; border-radius: 999px; box-shadow: 0 6px 0 #3f9c00, 0 10px 18px rgba(0,0,0,.2);
+        letter-spacing: 2px; animation: pulseBtn 1.4s ease-in-out infinite;
+      }
+      .bigPlay:active { transform: translateY(4px); box-shadow: 0 2px 0 #3f9c00; }
+      @keyframes pulseBtn { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.05);} }
+      @keyframes bouncey { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+
+      /* ---------- home ---------- */
+      .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 2px 0 6px; }
+      .meter { background: rgba(255,255,255,.75); border-radius: 14px; padding: 6px 10px 8px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.9); }
+      .meter .mhead { display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
+      .mbar { height: 12px; background: #dbe9f2; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+      .mfill { height: 100%; border-radius: 999px; transition: width .5s ease; }
+      .mfill.low { background: #ff595e !important; }
+      #room {
+        position: relative; flex: 1; border-radius: 26px; margin-top: 6px; padding: 18px 8px 10px;
+        min-height: 300px; display: flex; align-items: flex-end; justify-content: center;
+        transition: background .4s ease; overflow: hidden;
+      }
+      .room-sunny  { background: linear-gradient(180deg,#ffe9a8,#ffd98e 60%,#f7b267); }
+      .room-beach  { background: linear-gradient(180deg,#a5e8ff,#7fd8f7 55%,#ffe3a3); }
+      .room-garden { background: linear-gradient(180deg,#c8f7b0,#93e07c 55%,#6fce62); }
+      .room-space  { background: linear-gradient(180deg,#3b2d6e,#5b439e 55%,#2c2150); }
+      .room-candy  { background: linear-gradient(180deg,#ffd1ec,#ffb3dd 55%,#ff8fc7); }
+      .room-snow   { background: linear-gradient(180deg,#eaf6ff,#cfeaff 55%,#ffffff); }
+      #rug {
+        position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+        width: 240px; height: 56px; border-radius: 50%;
+        background: radial-gradient(ellipse at center, #ff8fa3 0%, #ff5d8f 70%, #e84a77 100%);
+        box-shadow: inset 0 0 0 8px rgba(255,255,255,.35);
+      }
+      #homeMilo { width: 218px; height: 218px; position: relative; z-index: 2; cursor: pointer; }
+      #homeMilo.bounce, .miloBounce { animation: bouncey .5s ease; }
+      #thought {
+        position: absolute; top: 8px; left: calc(50% + 44px); z-index: 3; background: #fff; border-radius: 50%;
+        width: 54px; height: 54px; display: none; align-items: center; justify-content: center;
+        font-size: 28px; box-shadow: 0 3px 8px rgba(0,0,0,.18); animation: bob 1.2s ease-in-out infinite;
+      }
+      #thought::after { content:""; position:absolute; bottom:-7px; left:16px; border:8px solid transparent; border-top-color:#fff; border-bottom:0; }
+      .careRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+      .careBtn {
+        border-radius: 22px; padding: 10px 2px 8px; color: #fff; font-weight: 800; font-size: 16px;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+        box-shadow: 0 5px 0 rgba(0,0,0,.18);
+      }
+      .careBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+      .careBtn .ic { font-size: 32px; line-height: 1; }
+      .b-feed { background: #ff924c; } .b-play { background: #6a4c93; }
+      .b-bath { background: #1982c4; } .b-sleep { background: #3a5a80; }
+      .wideRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+      .wideBtn {
+        border-radius: 22px; padding: 12px 4px; font-weight: 800; font-size: 18px; color: #fff;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        box-shadow: 0 5px 0 rgba(0,0,0,.18);
+      }
+      .wideBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+      .b-shop { background: #ff5d8f; } .b-gift { background: #e8a100; }
+
+      /* ---------- generic cards / grids ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .card {
+        background: #fff; border-radius: 20px; padding: 14px 10px; text-align: center;
+        box-shadow: 0 4px 0 rgba(33,55,77,.12);
+      }
+      .card .big { font-size: 46px; line-height: 1.1; }
+      .card .nm { font-weight: 800; font-size: 17px; margin-top: 2px; }
+      .card .sub { font-size: 13px; color: #5b7488; font-weight: 600; }
+      .buyBtn {
+        margin-top: 8px; background: #58cc02; color: #fff; font-weight: 800; font-size: 16px;
+        border-radius: 999px; padding: 8px 18px; box-shadow: 0 4px 0 #3f9c00; min-width: 110px;
+      }
+      .buyBtn:active { transform: translateY(2px); box-shadow: 0 2px 0 #3f9c00; }
+      .buyBtn.owned { background: #1982c4; box-shadow: 0 4px 0 #0f5f92; }
+      .buyBtn.worn { background: #ffb703; color: #5b3b00; box-shadow: 0 4px 0 #c78d00; }
+      .buyBtn.cant { background: #b9c8d2; box-shadow: 0 4px 0 #8fa6b3; }
+      .stageBox {
+        background: rgba(255,255,255,.65); border-radius: 26px; padding: 10px; flex: 1;
+        display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+        min-height: 250px; margin-bottom: 12px;
+      }
+      .stageMilo { width: 205px; height: 205px; position: relative; z-index: 2; }
+      .progWrap { background:#dbe9f2; border-radius:999px; height:18px; overflow:hidden; margin: 6px 0 12px; }
+      .progLabel { font-weight: 800; font-size: 15px; color: #33617f; margin-top: 2px; }
+      .progFill { height:100%; background:#58cc02; border-radius:999px; transition: width .3s ease; width:0%; }
+      .actionBtn {
+        background: #ff924c; color:#fff; font-size: 21px; font-weight: 800; border-radius: 999px;
+        padding: 13px 30px; box-shadow: 0 5px 0 #d96f1e; align-self: center;
+      }
+      .actionBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #d96f1e; }
+      .hint { text-align:center; font-weight:700; color:#33617f; font-size:16px; margin: 4px 0 10px; }
+
+      /* bubbles in bath */
+      .soapBub {
+        position: absolute; border-radius: 50%; z-index: 3; pointer-events: none;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(160,220,255,.55) 60%, rgba(120,190,240,.35));
+        box-shadow: inset 0 0 6px rgba(255,255,255,.8);
+        animation: floatUp 1.6s ease-out forwards;
+      }
+      @keyframes floatUp { from { transform: translateY(10px) scale(.6); opacity: 0;} 25% {opacity:1;} to { transform: translateY(-70px) scale(1.15); opacity: 0;} }
+      .zzz { position:absolute; font-size:30px; z-index:4; animation: zFloat 2.2s ease-in-out infinite; }
+      @keyframes zFloat { 0%{ transform: translateY(0); opacity:.4;} 50%{ transform: translateY(-16px); opacity:1;} 100%{ transform: translateY(0); opacity:.4;} }
+      .dimRoom { filter: brightness(.55); }
+
+      /* ---------- shop tabs ---------- */
+      .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+      .tab {
+        flex: 1; border-radius: 999px; padding: 10px 2px; font-weight: 800; font-size: 15px;
+        background: #fff; box-shadow: 0 3px 0 rgba(33,55,77,.15); color: #33617f;
+      }
+      .tab.on { background: #ffd93d; color: #5b3b00; }
+
+      /* ---------- play / levels ---------- */
+      #scr-play.active { flex: none; height: calc(100vh - 60px); height: calc(100dvh - 60px); }
+      .gamePick { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .gameCard {
+        display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 22px; flex: 1 0 auto; min-height: 88px;
+        padding: 14px 16px; box-shadow: 0 4px 0 rgba(33,55,77,.12); text-align: start; width: 100%;
+      }
+      .gameCard .ic { font-size: 44px; }
+      .gameCard .nm { font-weight: 800; font-size: 20px; }
+      .gameCard .sub { font-size: 14px; color: #5b7488; font-weight: 600; }
+      .gameCard .lvl { margin-inline-start: auto; background:#eaf6ff; border-radius: 999px; padding: 4px 12px; font-weight: 800; color:#1982c4; white-space: nowrap; }
+      #scr-levels.active { flex: none; height: calc(100vh - 60px); height: calc(100dvh - 60px); }
+      #levelPath { padding: 10px 0 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 0; }
+      .lvlRow { display: flex; justify-content: center; margin: 7px 0; }
+      .lvlBtn {
+        width: 66px; height: 66px; border-radius: 50%; font-size: 21px; font-weight: 800; color: #fff;
+        background: #58cc02; box-shadow: 0 5px 0 #3f9c00; position: relative; flex: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+      }
+      .lvlBtn:active { transform: translateY(3px); }
+      .lvlBtn .stars { font-size: 11px; color: #fff176; margin-top: 2px; letter-spacing: -1px; text-shadow: 0 1px 1px rgba(0,0,0,.3); }
+      .lvlBtn.current { background: #ff924c; box-shadow: 0 5px 0 #d96f1e; animation: pulseBtn 1.2s ease-in-out infinite; }
+      .lvlBtn.locked { background: #aebfca; box-shadow: 0 5px 0 #8299a8; font-size: 24px; }
+      #loadMoreBtn { align-self: center; margin: 12px 0 4px; }
+
+      /* ---------- game play area ---------- */
+      #playArea {
+        position: relative; border-radius: 24px; overflow: hidden; flex: 1; min-height: 380px;
+        background: linear-gradient(180deg, #8ed8ff, #d6f3ff); touch-action: none; user-select: none;
+      }
+      #hud {
+        display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.8);
+        border-radius: 16px; padding: 7px 12px; margin-bottom: 10px; font-weight: 800; font-size: 16px;
+      }
+      #hud .grow { flex: 1; }
+      .timeWrap { flex: 1; height: 12px; background: #dbe9f2; border-radius: 999px; overflow: hidden; }
+      #timeFill { height: 100%; background: #ff924c; width: 100%; transition: width .2s linear; }
+      .popBubble {
+        position: absolute; border-radius: 50%; cursor: pointer;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), var(--bc, rgba(140,200,255,.5)) 55%, rgba(255,255,255,.25));
+        box-shadow: inset 0 0 10px rgba(255,255,255,.85), 0 2px 6px rgba(0,0,0,.08);
+      }
+      .spark { position: absolute; font-size: 22px; pointer-events: none; animation: sparkGo .5s ease-out forwards; z-index: 5; }
+      @keyframes sparkGo { from { transform: scale(.5); opacity: 1;} to { transform: scale(1.5) translateY(-18px); opacity: 0;} }
+      .fallItem { position: absolute; font-size: 36px; line-height: 1; pointer-events: none; z-index: 2; }
+      #basket {
+        position: absolute; bottom: 8px; font-size: 54px; line-height: 1; z-index: 3;
+        transform: translateX(-50%); filter: drop-shadow(0 3px 3px rgba(0,0,0,.2));
+      }
+      .memGrid { display: grid; gap: 10px; padding: 14px; position: absolute; inset: 0; align-content: center; justify-content: center; width: 100%; max-width: 430px; margin: 0 auto; }
+      .memCard {
+        aspect-ratio: 1; border-radius: 16px; background: #6a4c93; color: #fff; font-size: 34px;
+        display: flex; align-items: center; justify-content: center; font-weight: 800;
+        box-shadow: 0 4px 0 #4a3470; transition: transform .15s ease, background .15s ease;
+      }
+      .memCard.open { background: #fff; box-shadow: 0 4px 0 rgba(33,55,77,.15); }
+      .memCard.done { background: #d9f7c4; box-shadow: 0 4px 0 #a5d68a; }
+
+      /* catch the mouse */
+      .holeGrid {
+        display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+        gap: 12px; padding: 16px; position: absolute; inset: 0; align-content: center;
+        width: 100%; max-width: 430px; margin: 0 auto;
+      }
+      .hole {
+        position: relative; border-radius: 50%; overflow: hidden; cursor: pointer;
+        background: radial-gradient(ellipse at 50% 38%, #4a3220 0%, #6b4a2b 58%, #8a6238 78%, #a97c46 100%);
+        box-shadow: inset 0 10px 14px rgba(0,0,0,.55), inset 0 -6px 8px rgba(255,255,255,.18), 0 4px 0 rgba(90,60,25,.45);
+      }
+      .holeMouse {
+        position: absolute; left: 50%; bottom: 4%; transform: translate(-50%, 115%);
+        font-size: clamp(30px, 11vw, 52px); line-height: 1; transition: transform .16s ease-out;
+        filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); pointer-events: none; user-select: none;
+      }
+      .hole.up .holeMouse { transform: translate(-50%, 0); }
+      .hole.golden { background: radial-gradient(ellipse at 50% 38%, #6e5410 0%, #a87f14 58%, #d9a91c 78%, #f2c93c 100%); }
+      .hole.golden .holeMouse { filter: drop-shadow(0 0 9px rgba(255,205,40,.95)) drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+      .hole.caught { animation: holeSquish .28s ease; }
+      @keyframes holeSquish { 0% { transform: scale(1);} 40% { transform: scale(.9);} 100% { transform: scale(1);} }
+
+      /* fruit slice */
+      .fruitItem {
+        position: absolute; line-height: 1; pointer-events: none; z-index: 2; user-select: none;
+        filter: drop-shadow(0 4px 4px rgba(0,0,0,.18));
+      }
+
+      /* ---------- modals ---------- */
+      .modalWrap {
+        position: absolute; inset: 0; background: rgba(23,43,66,.55); z-index: 60;
+        display: none; align-items: center; justify-content: center; padding: 20px;
+      }
+      .modalWrap.show { display: flex; }
+      .modal {
+        background: #fff; border-radius: 28px; padding: 24px 20px; text-align: center; width: 100%;
+        max-width: 340px; box-shadow: 0 12px 30px rgba(0,0,0,.3); animation: popIn .25s ease;
+      }
+      @keyframes popIn { from { transform: scale(.8); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+      .modal h2 { margin: 4px 0 6px; font-size: 28px; color: #ff7b1c; }
+      .modal p { margin: 4px 0; font-weight: 700; color: #33617f; font-size: 17px; }
+      .modal .starsBig { font-size: 44px; letter-spacing: 4px; color: #ffb703; text-shadow: 0 2px 0 #c78d00; }
+      .modal .starsBig .off { color: #dbe9f2; text-shadow: none; }
+      .modalBtns { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+      .mBtn { border-radius: 999px; padding: 12px; font-size: 18px; font-weight: 800; color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+      .mBtn:active { transform: translateY(2px); }
+      .mBtn.green { background: #58cc02; } .mBtn.blue { background: #1982c4; } .mBtn.pink { background: #ff5d8f; } .mBtn.grey { background: #8299a8; }
+      .helpList { text-align: start; font-weight: 700; color: #33617f; font-size: 15.5px; line-height: 1.55; padding-inline-start: 20px; margin: 8px 0; }
+
+      #toast {
+        position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px);
+        background: #21374d; color: #fff; font-weight: 800; font-size: 16px; border-radius: 999px;
+        padding: 10px 22px; z-index: 80; opacity: 0; transition: all .3s ease; pointer-events: none;
+        max-width: 88%; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,.3);
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .flyFood { position: absolute; font-size: 40px; z-index: 6; pointer-events: none; transition: all .55s ease-in; }
+      [dir="rtl"] .helpList { text-align: right; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration: .01s !important; transition-duration: .01s !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="frame">
+      <!-- top bar -->
+      <div id="topbar" style="display:none">
+        <button class="tbtn" id="homeBtn" aria-label="Home">🏠</button>
+        <button class="tbtn" id="helpBtn" aria-label="Help">❓</button>
+        <button class="tbtn" id="muteBtn" aria-label="Sound">🔊</button>
+        <button class="tbtn" id="langBtn">اردو</button>
+        <div id="coinPill">🪙 <span id="coinCount">0</span></div>
+      </div>
+
+      <!-- SPLASH -->
+      <section class="screen active" id="scr-splash">
+        <div class="logoBadge" aria-hidden="true">
+          <div class="logoFace milo-slot" data-mood="normal"></div>
+        </div>
+        <div class="logoText" aria-label="Purrfect Pet">
+          <div class="l1"><span class="c1">P</span><span class="c2">u</span><span class="c3">r</span><span class="c4">r</span><span class="c5">f</span><span class="c6">e</span><span class="c7">c</span><span class="c8">t</span></div>
+          <div class="l2"><span class="c7">P</span><span class="c4">e</span><span class="c2">t</span></div>
+        </div>
+        <p class="tagline" data-i18n="tagline">Take care of Milo the kitten! 🐱</p>
+        <button class="bigPlay" id="playBtn">▶ PLAY</button>
+      </section>
+
+      <!-- HOME -->
+      <section class="screen" id="scr-home">
+        <div class="meters">
+          <div class="meter"><div class="mhead"><span>🍕 <span data-i18n="food">Food</span></span><span id="mv-food">0%</span></div><div class="mbar"><div class="mfill" id="mf-food" style="background:#ff924c"></div></div></div>
+          <div class="meter"><div class="mhead"><span>🛁 <span data-i18n="bath">Bath</span></span><span id="mv-bath">0%</span></div><div class="mbar"><div class="mfill" id="mf-bath" style="background:#1982c4"></div></div></div>
+          <div class="meter"><div class="mhead"><span>😴 <span data-i18n="sleep">Sleep</span></span><span id="mv-sleep">0%</span></div><div class="mbar"><div class="mfill" id="mf-sleep" style="background:#6a4c93"></div></div></div>
+          <div class="meter"><div class="mhead"><span>😊 <span data-i18n="happy">Happy</span></span><span id="mv-happy">0%</span></div><div class="mbar"><div class="mfill" id="mf-happy" style="background:#ff5d8f"></div></div></div>
+        </div>
+        <div id="room" class="room-sunny">
+          <div id="rug"></div>
+          <div id="thought"></div>
+          <div id="homeMilo" class="milo-slot" data-mood="normal" role="button" aria-label="Pet Milo"></div>
+        </div>
+        <div class="careRow">
+          <button class="careBtn b-feed" data-go="feed"><span class="ic">🍕</span><span data-i18n="feed">Feed</span></button>
+          <button class="careBtn b-play" data-go="play"><span class="ic">🎮</span><span data-i18n="play">Play</span></button>
+          <button class="careBtn b-bath" data-go="bath"><span class="ic">🚿</span><span data-i18n="bath">Bath</span></button>
+          <button class="careBtn b-sleep" data-go="sleep"><span class="ic">🌙</span><span data-i18n="sleep">Sleep</span></button>
+        </div>
+        <div class="wideRow">
+          <button class="wideBtn b-shop" data-go="shop"><span>🛍️</span><span data-i18n="shop">Shop</span></button>
+          <button class="wideBtn b-gift" id="giftBtn"><span>🎁</span><span data-i18n="daily">Daily Gift</span></button>
+        </div>
+      </section>
+
+      <!-- FEED -->
+      <section class="screen" id="scr-feed">
+        <div class="backRow"><button class="backBtn" data-go="home">← <span data-i18n="back">Back</span></button></div>
+        <h2 class="scrTitle" data-i18n="feedTitle">Feed Milo 🍽️</h2>
+        <div class="stageBox"><div class="stageMilo milo-slot" data-mood="normal" id="feedMilo"></div></div>
+        <p class="hint" data-i18n="feedHint">Tap a food and Milo will eat it!</p>
+        <div class="grid" id="foodGrid"></div>
+      </section>
+
+      <!-- PLAY (game select) -->
+      <section class="screen" id="scr-play">
+        <div class="backRow"><button class="backBtn" data-go="home">← <span data-i18n="back">Back</span></button></div>
+        <h2 class="scrTitle" data-i18n="playTitle">Mini Games 🎮</h2>
+        <div class="gamePick">
+          <button class="gameCard" data-game="bubble"><span class="ic">🫧</span><span><span class="nm" data-i18n="gBubble">Bubble Pop</span><br /><span class="sub" data-i18n="gBubbleSub">Pop the bubbles!</span></span><span class="lvl" id="lvlTag-bubble"></span></button>
+          <button class="gameCard" data-game="memory"><span class="ic">🃏</span><span><span class="nm" data-i18n="gMemory">Memory Match</span><br /><span class="sub" data-i18n="gMemorySub">Find the matching cards!</span></span><span class="lvl" id="lvlTag-memory"></span></button>
+          <button class="gameCard" data-game="catch"><span class="ic">🧺</span><span><span class="nm" data-i18n="gCatch">Food Catch</span><br /><span class="sub" data-i18n="gCatchSub">Catch food, dodge trash!</span></span><span class="lvl" id="lvlTag-catch"></span></button>
+          <button class="gameCard" data-game="mouse"><span class="ic">🐭</span><span><span class="nm" data-i18n="gMouse">Catch the Mouse</span><br /><span class="sub" data-i18n="gMouseSub">Tap the mice as they pop up!</span></span><span class="lvl" id="lvlTag-mouse"></span></button>
+          <button class="gameCard" data-game="fruit"><span class="ic">🍉</span><span><span class="nm" data-i18n="gFruit">Fruit Slice</span><br /><span class="sub" data-i18n="gFruitSub">Swipe the fruits to slice them!</span></span><span class="lvl" id="lvlTag-fruit"></span></button>
+        </div>
+      </section>
+
+      <!-- LEVELS -->
+      <section class="screen" id="scr-levels">
+        <div class="backRow"><button class="backBtn" data-go="play">← <span data-i18n="back">Back</span></button></div>
+        <h2 class="scrTitle" id="levelsTitle">Levels</h2>
+        <div id="levelPath"></div>
+        <button class="buyBtn" id="loadMoreBtn" style="align-self:center">⬇ <span data-i18n="more">More levels</span></button>
+      </section>
+
+      <!-- GAME PLAY -->
+      <section class="screen" id="scr-game">
+        <div class="backRow"><button class="backBtn" id="quitGameBtn">← <span data-i18n="quit">Quit</span></button></div>
+        <div id="hud">
+          <span id="hudLabel">⭐ 0</span>
+          <div class="timeWrap"><div id="timeFill"></div></div>
+          <span id="hudExtra"></span>
+        </div>
+        <p class="hint" id="gameHint" style="margin-top:0"></p>
+        <div id="playArea"></div>
+      </section>
+
+      <!-- BATH -->
+      <section class="screen" id="scr-bath">
+        <div class="backRow"><button class="backBtn" data-go="home">← <span data-i18n="back">Back</span></button></div>
+        <h2 class="scrTitle" data-i18n="bathTitle">Bath Time 🛁</h2>
+        <div class="stageBox" id="bathStage"><div class="stageMilo milo-slot" data-mood="normal" id="bathMilo"></div></div>
+        <div class="progLabel">🧼 <span data-i18n="cleanMeter">Clean</span>: <span id="bathProgPct">0%</span></div>
+        <div class="progWrap"><div class="progFill" id="bathProg"></div></div>
+        <p class="hint" data-i18n="bathHint">Tap WASH to scrub Milo with bubbles!</p>
+        <button class="actionBtn" id="washBtn">🚿 <span data-i18n="wash">WASH</span></button>
+      </section>
+
+      <!-- SLEEP -->
+      <section class="screen" id="scr-sleep">
+        <div class="backRow"><button class="backBtn" data-go="home">← <span data-i18n="back">Back</span></button></div>
+        <h2 class="scrTitle" data-i18n="sleepTitle">Sleepy Time 🌙</h2>
+        <div class="stageBox" id="sleepStage"><div class="stageMilo milo-slot" data-mood="normal" id="sleepMilo"></div></div>
+        <div class="progWrap"><div class="progFill" id="sleepProg"></div></div>
+        <p class="hint" id="sleepHint" data-i18n="sleepHint">Tap TUCK IN and let Milo rest…</p>
+        <button class="actionBtn" id="tuckBtn">🌙 <span data-i18n="tuck">TUCK IN</span></button>
+      </section>
+
+      <!-- SHOP -->
+      <section class="screen" id="scr-shop">
+        <div class="backRow"><button class="backBtn" data-go="home">← <span data-i18n="back">Back</span></button></div>
+        <h2 class="scrTitle" data-i18n="shopTitle">Shop 🛍️</h2>
+        <div class="stageBox" style="min-height:190px"><div class="stageMilo milo-slot" data-mood="happy" id="shopMilo" style="width:160px;height:160px"></div></div>
+        <div class="tabs">
+          <button class="tab on" data-tab="food">🍕 <span data-i18n="food">Food</span></button>
+          <button class="tab" data-tab="clothes">👕 <span data-i18n="clothes">Clothes</span></button>
+          <button class="tab" data-tab="toys">🧸 <span data-i18n="toys">Toys</span></button>
+          <button class="tab" data-tab="room">🛋️ <span data-i18n="roomTab">Room</span></button>
+        </div>
+        <div class="grid" id="shopGrid"></div>
+      </section>
+
+      <!-- DAILY REWARD MODAL -->
+      <div class="modalWrap" id="dailyModal">
+        <div class="modal">
+          <div style="font-size:64px">🎁</div>
+          <h2 data-i18n="dailyTitle">Daily Gift!</h2>
+          <p data-i18n="dailyText">Here are 50 free coins for today!</p>
+          <p style="font-size:26px">🪙 +50</p>
+          <div class="modalBtns"><button class="mBtn green" id="claimBtn" data-i18n="claim">Claim +50</button></div>
+        </div>
+      </div>
+
+      <!-- WIN MODAL -->
+      <div class="modalWrap" id="winModal">
+        <div class="modal">
+          <div style="font-size:56px">🏆</div>
+          <h2 data-i18n="youWin">You Win!</h2>
+          <div class="starsBig" id="winStars">★★★</div>
+          <p id="winCoins">🪙 +20</p>
+          <div class="modalBtns">
+            <button class="mBtn green" id="nextLevelBtn" data-i18n="nextLevel">Next Level ▶</button>
+            <button class="mBtn blue" id="replayBtn" data-i18n="playAgain">Play Again</button>
+            <button class="mBtn grey" id="winLevelsBtn" data-i18n="levelsBtn">Levels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOSE MODAL -->
+      <div class="modalWrap" id="loseModal">
+        <div class="modal">
+          <div style="font-size:56px">😿</div>
+          <h2 data-i18n="tryAgainTitle">So Close!</h2>
+          <p id="loseText" data-i18n="loseText">Milo believes in you. Try again!</p>
+          <div class="modalBtns">
+            <button class="mBtn pink" id="retryBtn" data-i18n="tryAgain">Try Again</button>
+            <button class="mBtn grey" id="loseLevelsBtn" data-i18n="levelsBtn">Levels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HELP MODAL -->
+      <div class="modalWrap" id="helpModal">
+        <div class="modal">
+          <div style="font-size:48px">🐾</div>
+          <h2 data-i18n="helpTitle">How to Play</h2>
+          <ul class="helpList" id="helpList"></ul>
+          <div class="modalBtns">
+            <button class="mBtn blue" id="backupBtn">💾 Backup my progress<br /><span style="font-size:14px;font-weight:700">میری پیشرفت محفوظ کریں</span></button>
+            <button class="mBtn pink" id="restoreBtn">📥 Restore my progress<br /><span style="font-size:14px;font-weight:700">میری پیشرفت بحال کریں</span></button>
+            <button class="mBtn green" id="helpClose" data-i18n="gotIt">Got it!</button>
+          </div>
+          <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" />
+        </div>
+      </div>
+
+      <div id="toast"></div>
+    </div>
+
+    <script>
+"use strict";var STR={en:{tagline:"Take care of Milo the kitten! 🐱",food:"Food",bath:"Bath",sleep:"Sleep",happy:"Happy",feed:"Feed",play:"Play",shop:"Shop",daily:"Daily Gift",back:"Back",quit:"Quit",feedTitle:"Feed Milo 🍽️",feedHint:"Tap a food and Milo will eat it!",playTitle:"Mini Games 🎮",gBubble:"Bubble Pop",gBubbleSub:"Pop the bubbles!",gMemory:"Memory Match",gMemorySub:"Find the matching cards!",gCatch:"Food Catch",gCatchSub:"Catch food, dodge trash!",gMouse:"Catch the Mouse",gMouseSub:"Tap the mice as they pop up!",gFruit:"Fruit Slice",gFruitSub:"Swipe the fruits to slice them!",levelsWord:"Level",more:"More levels",bathTitle:"Bath Time 🛁",bathHint:"Tap WASH to scrub Milo with bubbles!",wash:"WASH",cleanMeter:"Clean",sleepTitle:"Sleepy Time 🌙",sleepHint:"Tap TUCK IN and let Milo rest…",tuck:"TUCK IN",goodMorning:"Good morning, Milo! ☀️",shopTitle:"Shop 🛍️",clothes:"Clothes",toys:"Toys",roomTab:"Room",free:"FREE",buy:"Buy",owned:"Owned ✓",wear:"Wear",wearing:"Wearing ✓",remove:"Take off",useIt:"Play!",apply:"Use room",applied:"In use ✓",notEnough:"Not enough coins 🪙",yummy:"Yummy! +2 🪙",clean:"All clean and sparkly! +2 🪙",dailyTitle:"Daily Gift!",dailyText:"Here are 50 free coins for today!",claim:"Claim +50",comeTomorrow:"Come back tomorrow for more coins! 🎁",youWin:"You Win!",nextLevel:"Next Level ▶",playAgain:"Play Again",levelsBtn:"Levels",tryAgainTitle:"So Close!",loseText:"Milo believes in you. Try again!",tryAgain:"Try Again",helpTitle:"How to Play",gotIt:"Got it!",helpItems:["🍕 FEED — tap a food to feed Milo and fill his Food meter.","🎮 PLAY — play 5 mini-games: Bubble Pop, Memory Match, Food Catch, Catch the Mouse and Fruit Slice. Win levels to earn coins and stars!","🚿 BATH — tap WASH again and again to make Milo clean.","🌙 SLEEP — tuck Milo in so he can rest.","🛍️ SHOP — spend coins on clothes, toys, treats and new rooms. Tap Milo's clothes to wear them!","👆 Tap Milo on the home screen to make him happy.","🎁 Come back every day for a free Daily Gift of 50 coins.","🏆 Finish a level to unlock the next one. There are 1000 levels in every game!"],bubbleHint:"Tap the bubbles to pop them! Pop {t} before time runs out!",memoryHint:"Find all {t} pairs before time runs out!",catchHint:"Move the basket to catch {t} foods. Trash costs a life! ❤❤❤",mouseHint:"Tap the mice to catch {t} before time runs out! Golden mice give +3 🪙!",fruitHint:"Swipe across the fruits to slice {t} before time runs out!",popped:"Popped",score:"Score",pairs:"Pairs",caught:"Caught",goldCaught:"Golden mice",sliced:"Sliced",lvlDone:"Level {n} complete!",starWord:"stars",restored:"Progress restored! 🎉",restoreBad:"Sorry, that file is not a valid save 😿",backedUp:"Progress backed up! 💾"},ur:{tagline:"پیارے بلی میلو کی دیکھ بھال کریں! 🐱",food:"کھانا",bath:"نہانا",sleep:"نیند",happy:"خوشی",feed:"کھلائیں",play:"کھیلیں",shop:"دکان",daily:"روزانہ تحفہ",back:"واپس",quit:"چھوڑیں",feedTitle:"میلو کو کھانا کھلائیں 🍽️",feedHint:"کھانے پر ٹیپ کریں، میلو کھا لے گا!",playTitle:"چھوٹی گیمز 🎮",gBubble:"بلبلے پھوڑیں",gBubbleSub:"بلبلے پھوڑ کر مزہ لیں!",gMemory:"یادداشت گیم",gMemorySub:"ملتے جلتے کارڈ ڈھونڈیں!",gCatch:"کھانا پکڑیں",gCatchSub:"کھانا پکڑیں، کچرے سے بچیں!",gMouse:"چوہا پکڑو",gMouseSub:"چوہے اوپر آتے ہی ٹیپ کریں!",gFruit:"پھل کاٹو",gFruitSub:"پھلوں پر سوائپ کر کے کاٹیں!",levelsWord:"لیول",more:"مزید لیول",bathTitle:"نہانے کا وقت 🛁",bathHint:"نہلانے کے لیے بار بار دھوئیں دبائیں!",wash:"دھوئیں",cleanMeter:"صفائی",sleepTitle:"سونے کا وقت 🌙",sleepHint:"سلانے کے لیے بٹن دبائیں اور میلو کو آرام کرنے دیں…",tuck:"سلائیں",goodMorning:"صبح بخیر میلو! ☀️",shopTitle:"دکان 🛍️",clothes:"کپڑے",toys:"کھلونے",roomTab:"کمرہ",free:"مفت",buy:"خریدیں",owned:"خریدا ہوا ✓",wear:"پہنائیں",wearing:"پہنا ہوا ✓",remove:"اتاریں",useIt:"کھیلیں!",apply:"کمرہ لگائیں",applied:"لگا ہوا ✓",notEnough:"سکے کم ہیں 🪙",yummy:"مزیدار! +2 🪙",clean:"میلو صاف ستھرا ہو گیا! +2 🪙",dailyTitle:"روزانہ تحفہ!",dailyText:"آج کے لیے 50 مفت سکے حاضر ہیں!",claim:"لیں +50",comeTomorrow:"مزید سکوں کے لیے کل پھر آئیں! 🎁",youWin:"آپ جیت گئے!",nextLevel:"اگلا لیول ▶",playAgain:"دوبارہ کھیلیں",levelsBtn:"لیولز",tryAgainTitle:"بس تھوڑا سا رہ گیا!",loseText:"میلو کو آپ پر بھروسہ ہے۔ دوبارہ کوشش کریں!",tryAgain:"دوبارہ کوشش",helpTitle:"کھیلنے کا طریقہ",gotIt:"سمجھ گیا!",helpItems:["🍕 کھلائیں — کھانے پر ٹیپ کریں اور میلو کا کھانا میٹر بھریں۔","🎮 کھیلیں — 5 چھوٹی گیمز: بلبلے پھوڑیں، یادداشت گیم، کھانا پکڑیں، چوہا پکڑو اور پھل کاٹو۔ لیول جیت کر سکے اور ستارے کمائیں!","🚿 نہلائیں — میلو کو صاف کرنے کے لیے بار بار دھوئیں دبائیں۔","🌙 سلائیں — میلو کو سلا کر آرام کروائیں۔","🛍️ دکان — سکوں سے کپڑے، کھلونے، کھانے اور نئے کمرے خریدیں۔ کپڑے پہنانے کے لیے ان پر ٹیپ کریں!","👆 ہوم اسکرین پر میلو کو ٹیپ کریں، وہ خوش ہو جائے گا۔","🎁 ہر روز آ کر 50 سکوں کا مفت روزانہ تحفہ لیں۔","🏆 لیول مکمل کریں تو اگلا کھل جائے گا۔ ہر گیم میں 1000 لیول ہیں!"],bubbleHint:"بلبلوں پر ٹیپ کر کے پھوڑیں! وقت ختم ہونے سے پہلے {t} پھوڑیں!",memoryHint:"وقت ختم ہونے سے پہلے سارے {t} جوڑے ڈھونڈیں!",catchHint:"ٹوکری ہلا کر {t} کھانے پکڑیں۔ کچرا پکڑا تو ایک جان جائے گی! ❤❤❤",mouseHint:"وقت ختم ہونے سے پہلے {t} چوہے پکڑیں! سنہرے چوہے سے +3 🪙 ملیں گے!",fruitHint:"وقت ختم ہونے سے پہلے {t} پھل کاٹیں! پھلوں پر سوائپ کریں!",popped:"پھوڑے",score:"اسکور",pairs:"جوڑے",caught:"پکڑے",goldCaught:"سنہرے چوہے",sliced:"کاٹے",lvlDone:"لیول {n} مکمل!",starWord:"ستارے",restored:"پیشرفت بحال ہو گئی! 🎉",restoreBad:"معذرت، یہ فائل درست سیو نہیں ہے 😿",backedUp:"پیشرفت محفوظ ہو گئی! 💾"}};function t(e){return STR[S.lang]&&STR[S.lang][e]||STR.en[e]||e}var store={get:function(e){try{var t=localStorage.getItem(e);return t?JSON.parse(t):null}catch(e){return this.mem||null}},set:function(e,t){this.mem=t;try{localStorage.setItem(e,JSON.stringify(t))}catch(e){}}},DEF={coins:200,meters:{food:80,bath:75,sleep:85,happy:90},owned:{},worn:{hat:null,scarf:null,glasses:null},room:"sunny",progress:{bubble:{unlocked:1,stars:{}},memory:{unlocked:1,stars:{}},catch:{unlocked:1,stars:{}},mouse:{unlocked:1,stars:{}},fruit:{unlocked:1,stars:{}}},lastDaily:"",lastSeen:Date.now(),lang:"en",muted:!1,lastPetCoin:0},S=store.get("purrfectPetSave")||JSON.parse(JSON.stringify(DEF));function mergeSave(){var e=JSON.parse(JSON.stringify(DEF));for(var t in e)void 0===S[t]&&(S[t]=e[t]);for(var n in S.meters||(S.meters=e.meters),e.meters)void 0===S.meters[n]&&(S.meters[n]=e.meters[n]);for(var o in S.progress||(S.progress=e.progress),e.progress)S.progress[o]||(S.progress[o]=e.progress[o]);S.owned||(S.owned={}),S.worn||(S.worn=e.worn)}function save(){S.lastSeen=Date.now(),store.set("purrfectPetSave",S)}function addCoins(e){S.coins=Math.max(0,S.coins+e),renderCoins(),save()}function setMeter(e,t){S.meters[e]=Math.max(0,Math.min(100,Math.round(t))),renderMeters(),save()}function bumpMeter(e,t){setMeter(e,S.meters[e]+t)}mergeSave(),function(){var e=(Date.now()-(S.lastSeen||Date.now()))/6e4,t=Math.floor(e/2);if(t>0)for(var n in S.meters)S.meters[n]=Math.max(20,S.meters[n]-t);S.lastSeen=Date.now()}();var AC=null;function ac(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)}catch(e){AC=null}return AC&&"suspended"===AC.state&&AC.resume(),AC}function tone(e,t,n,o,a,r){if(!S.muted){var i=ac();if(i){var s=i.currentTime+(r||0),l=i.createOscillator(),c=i.createGain();l.type=o||"sine",l.frequency.setValueAtTime(e,s),t&&t!==e&&l.frequency.exponentialRampToValueAtTime(Math.max(30,t),s+n),c.gain.setValueAtTime(1e-4,s),c.gain.exponentialRampToValueAtTime(a||.18,s+.02),c.gain.exponentialRampToValueAtTime(1e-4,s+n),l.connect(c),c.connect(i.destination),l.start(s),l.stop(s+n+.05)}}}function sndTap(){tone(600,900,.09,"triangle",.15)}function sndPop(){tone(900,300,.12,"square",.1),tone(1400,1800,.06,"sine",.08)}function sndEat(){tone(300,180,.1,"triangle",.2),tone(280,160,.1,"triangle",.2,.12)}function sndMeow(){tone(700,1050,.16,"sawtooth",.06),tone(1050,620,.22,"sawtooth",.06,.16)}function sndCoin(){tone(1200,1200,.07,"square",.08),tone(1600,1600,.14,"square",.08,.07)}function sndWin(){[523,659,784,1047].forEach(function(e,t){tone(e,e,.16,"triangle",.16,.11*t)})}function sndLose(){tone(400,220,.35,"triangle",.14)}function sndSplashSnd(){tone(500,900,.08,"sine",.1),tone(700,1100,.08,"sine",.08,.06)}var MELODY=[523.25,0,659.25,0,783.99,0,659.25,0,880,0,783.99,0,659.25,0,587.33,0,523.25,0,659.25,0,783.99,0,1046.5,0,880,0,783.99,0,659.25,0,587.33,0,659.25,0,587.33,0,523.25,0,587.33,0,659.25,0,783.99,0,880,0,783.99,0,659.25,0,587.33,0,523.25,0,587.33,0,659.25,0,0,0,523.25,0,0,0],MUSIC_BASS={0:130.81,16:174.61,32:130.81,48:196},musicGain=null,musicTimer=null,musicStep=0,musicStarted=!1;function musicNote(e,t,n){var o=AC;if(o&&musicGain){var a=o.currentTime,r=o.createOscillator(),i=o.createGain();r.type="sine",r.frequency.value=e,i.gain.setValueAtTime(1e-4,a),i.gain.exponentialRampToValueAtTime(t,a+.02),i.gain.exponentialRampToValueAtTime(1e-4,a+n),r.connect(i),i.connect(musicGain),r.start(a),r.stop(a+n+.05)}}function startMusic(){if(!musicStarted){var e=ac();e&&((musicGain=e.createGain()).gain.value=S.muted?0:.07,musicGain.connect(e.destination),musicStarted=!0,musicTimer=setInterval(function(){var e=musicStep;if(musicStep=(musicStep+1)%MELODY.length,musicGain&&!S.muted){var t=MELODY[e];t&&musicNote(t,.9,1.1),MUSIC_BASS[e]&&musicNote(MUSIC_BASS[e],.55,1.6)}},430))}}function syncMusicMute(){if(musicGain&&AC)try{musicGain.gain.setTargetAtTime(S.muted?0:.07,AC.currentTime,.03)}catch(e){}}function miloSVG(e){var t,n;"happy"===e?(t='<path d="M70 74 Q82 62 94 74" stroke="#21374d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M106 74 Q118 62 130 74" stroke="#21374d" stroke-width="5" fill="none" stroke-linecap="round"/>',n='<path d="M92 100 Q100 110 108 100" stroke="#21374d" stroke-width="3.5" fill="none" stroke-linecap="round"/>'):"sleep"===e?(t='<path d="M70 76 Q82 82 94 76" stroke="#21374d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M106 76 Q118 82 130 76" stroke="#21374d" stroke-width="5" fill="none" stroke-linecap="round"/>',n='<circle cx="100" cy="102" r="4" fill="#c25e7e"/>'):"eat"===e?(t='<circle cx="82" cy="74" r="9" fill="#3aa655"/><circle cx="82" cy="74" r="4.5" fill="#14251a"/><circle cx="85" cy="70" r="2.4" fill="#fff"/><circle cx="118" cy="74" r="9" fill="#3aa655"/><circle cx="118" cy="74" r="4.5" fill="#14251a"/><circle cx="121" cy="70" r="2.4" fill="#fff"/>',n='<ellipse cx="100" cy="103" rx="8" ry="7" fill="#8c3b54"/><ellipse cx="100" cy="106" rx="5" ry="3" fill="#ff8fa3"/>'):(t='<circle cx="82" cy="74" r="10" fill="#3aa655"/><circle cx="82" cy="74" r="5" fill="#14251a"/><circle cx="85.5" cy="70" r="2.6" fill="#fff"/><circle cx="118" cy="74" r="10" fill="#3aa655"/><circle cx="118" cy="74" r="5" fill="#14251a"/><circle cx="121.5" cy="70" r="2.6" fill="#fff"/>',n='<path d="M100 96 L100 100 M100 100 Q92 106 86 101 M100 100 Q108 106 114 101" stroke="#21374d" stroke-width="3" fill="none" stroke-linecap="round"/>');var o="";"cap"===S.worn.hat&&(o='<path d="M58 44 Q100 8 142 44 L142 52 Q100 34 58 52 Z" fill="#1982c4"/><path d="M96 30 Q150 22 158 38 Q120 44 98 40 Z" fill="#14689e"/>'),"party"===S.worn.hat&&(o='<path d="M78 40 L100 2 L122 40 Z" fill="#ff5d8f"/><circle cx="100" cy="4" r="7" fill="#ffd93d"/><path d="M86 26 L114 26" stroke="#ffd93d" stroke-width="5"/>'),"crown"===S.worn.hat&&(o='<path d="M66 42 L72 16 L88 32 L100 12 L112 32 L128 16 L134 42 Z" fill="#ffd93d" stroke="#e8a100" stroke-width="2"/><circle cx="100" cy="26" r="4" fill="#ff5d8f"/>'),"bow"===S.worn.hat&&(o='<g transform="translate(140,38)"><path d="M0 0 L-16 -10 L-16 10 Z" fill="#ff5d8f"/><path d="M0 0 L16 -10 L16 10 Z" fill="#ff5d8f"/><circle cx="0" cy="0" r="5" fill="#e84a77"/></g>'),"santa"===S.worn.hat&&(o='<path d="M60 44 Q62 8 102 2 Q140 0 148 20 Q151 30 141 33 Q128 15 100 15 Q74 17 68 44 Z" fill="#d62828"/><circle cx="146" cy="29" r="9" fill="#ffffff"/><path d="M52 46 Q100 27 148 46 L148 57 Q100 40 52 57 Z" fill="#ffffff"/>'),"wizard"===S.worn.hat&&(o='<path d="M100 0 L136 52 Q100 40 64 52 Z" fill="#6a4c93"/><ellipse cx="100" cy="52" rx="54" ry="10" fill="#54397d"/><path d="M100 13 L103 21 L111 21 L105 26 L107 34 L100 29 L93 34 L95 26 L89 21 L97 21 Z" fill="#ffd93d"/><circle cx="87" cy="40" r="3" fill="#ffd93d"/><circle cx="114" cy="42" r="2.6" fill="#ffd93d"/><circle cx="104" cy="33" r="2.2" fill="#ffffff"/>'),"flowers"===S.worn.hat&&(o='<path d="M54 46 Q100 22 146 46" stroke="#58a34c" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#ff8fc7"><circle cx="63" cy="35" r="4.4"/><circle cx="63" cy="45" r="4.4"/><circle cx="58" cy="40" r="4.4"/><circle cx="68" cy="40" r="4.4"/></g><circle cx="63" cy="40" r="3" fill="#ffd93d"/><g fill="#ff8fc7"><circle cx="81" cy="25" r="4.4"/><circle cx="81" cy="35" r="4.4"/><circle cx="76" cy="30" r="4.4"/><circle cx="86" cy="30" r="4.4"/></g><circle cx="81" cy="30" r="3" fill="#ffd93d"/><g fill="#ff8fc7"><circle cx="100" cy="21" r="4.4"/><circle cx="100" cy="31" r="4.4"/><circle cx="95" cy="26" r="4.4"/><circle cx="105" cy="26" r="4.4"/></g><circle cx="100" cy="26" r="3" fill="#ffd93d"/><g fill="#ff8fc7"><circle cx="119" cy="25" r="4.4"/><circle cx="119" cy="35" r="4.4"/><circle cx="114" cy="30" r="4.4"/><circle cx="124" cy="30" r="4.4"/></g><circle cx="119" cy="30" r="3" fill="#ffd93d"/><g fill="#ff8fc7"><circle cx="137" cy="35" r="4.4"/><circle cx="137" cy="45" r="4.4"/><circle cx="132" cy="40" r="4.4"/><circle cx="142" cy="40" r="4.4"/></g><circle cx="137" cy="40" r="3" fill="#ffd93d"/>');var a="";"scarf"===S.worn.scarf&&(a='<path d="M62 122 Q100 138 138 122 L138 136 Q100 152 62 136 Z" fill="#e63946"/><rect x="118" y="132" width="14" height="26" rx="5" fill="#e63946"/>'),"tie"===S.worn.scarf&&(a='<path d="M94 122 L106 122 L103 138 L108 158 L100 168 L92 158 L97 138 Z" fill="#1982c4"/>');var p="";"cape"===S.worn.scarf&&(p='<path d="M62 116 Q26 138 30 198 L170 198 Q174 138 138 116 Q100 132 62 116 Z" fill="#c1121f"/><path d="M62 116 Q100 132 138 116 L134 129 Q100 143 66 129 Z" fill="#9d0e1a"/>');var r="";return"glasses"===S.worn.glasses&&(r='<g stroke="#21374d" stroke-width="3.5" fill="rgba(180,230,255,.25)"><circle cx="82" cy="74" r="15"/><circle cx="118" cy="74" r="15"/><path d="M97 74 L103 74 M67 70 L54 62 M133 70 L146 62" fill="none"/></g>'),"starshades"===S.worn.glasses&&(r='<g fill="#ffb703" stroke="#c78d00" stroke-width="2"><path d="M82 60 L86 70 L97 71 L88 78 L91 89 L82 83 L73 89 L76 78 L67 71 L78 70 Z"/><path d="M118 60 L122 70 L133 71 L124 78 L127 89 L118 83 L109 89 L112 78 L103 71 L114 70 Z"/></g>'),"heart"===S.worn.glasses&&(r='<g fill="rgba(255,112,166,.45)" stroke="#ff70a6" stroke-width="3"><path d="M82 88 C74 78 66 72 66 64 C66 56 74 53 79 57 C81 58.5 82 60 82 62 C82 60 83 58.5 85 57 C90 53 98 56 98 64 C98 72 90 78 82 88 Z"/><path d="M118 88 C110 78 102 72 102 64 C102 56 110 53 115 57 C117 58.5 118 60 118 62 C118 60 119 58.5 121 57 C126 53 134 56 134 64 C134 72 126 78 118 88 Z"/><path d="M98 62 L102 62 M66 62 L52 56 M134 62 L148 56" fill="none"/></g>'),'<svg viewBox="0 0 200 200" width="100%" height="100%" aria-label="Milo the kitten" role="img">'+p+'<path d="M150 168 Q188 160 182 122 Q178 100 162 104 Q176 122 160 140 Q150 152 138 152 Z" fill="#f59e42"/><path d="M168 118 Q176 122 180 118 M160 140 Q168 144 174 140" stroke="#d97c26" stroke-width="4" fill="none"/><ellipse cx="100" cy="158" rx="56" ry="38" fill="#f59e42"/><ellipse cx="100" cy="164" rx="34" ry="26" fill="#fff4e0"/><ellipse cx="58" cy="188" rx="16" ry="8" fill="#f59e42"/><ellipse cx="142" cy="188" rx="16" ry="8" fill="#f59e42"/><path d="M56 52 L46 14 L84 30 Z" fill="#f59e42"/><path d="M58 44 L53 24 L76 33 Z" fill="#ffb3c1"/><path d="M144 52 L154 14 L116 30 Z" fill="#f59e42"/><path d="M142 44 L147 24 L124 33 Z" fill="#ffb3c1"/><circle cx="100" cy="76" r="50" fill="#f59e42"/><path d="M64 40 Q74 30 84 40 M92 32 Q100 26 108 32 M116 40 Q126 30 136 40" stroke="#d97c26" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="126" cy="52" rx="14" ry="11" fill="#f7b267"/><ellipse cx="100" cy="94" rx="27" ry="19" fill="#fff4e0"/>'+t+'<path d="M95 90 L105 90 L100 97 Z" fill="#ff7d9c"/>'+n+'<g stroke="#d9c8b4" stroke-width="2" stroke-linecap="round"><path d="M52 88 L26 82 M54 96 L30 98 M148 88 L174 82 M146 96 L170 98"/></g><ellipse cx="60" cy="92" rx="8" ry="5" fill="#ffb3c1" opacity=".7"/><ellipse cx="140" cy="92" rx="8" ry="5" fill="#ffb3c1" opacity=".7"/>'+a+r+o+"</svg>"}function renderMilo(){for(var e=document.querySelectorAll(".milo-slot"),t=0;t<e.length;t++)e[t].innerHTML=miloSVG(e[t].getAttribute("data-mood")||"normal")}function setMood(e,t){var n=document.getElementById(e);n&&(n.setAttribute("data-mood",t),n.innerHTML=miloSVG(t))}var $=function(e){return document.getElementById(e)},toastTimer=null;function toast(e){var t=$("toast");t.textContent=e,t.classList.add("show"),toastTimer&&(clearTimeout(toastTimer),toastTimer=null),toastTimer=setTimeout(function(){t.classList.remove("show"),t.textContent="",toastTimer=null},2200)}function renderCoins(){$("coinCount").textContent=S.coins}function renderMeters(){["food","bath","sleep","happy"].forEach(function(e){var t=$("mf-"+e),n=$("mv-"+e);t&&(t.style.width=S.meters[e]+"%",t.classList.toggle("low",S.meters[e]<30)),n&&(n.textContent=S.meters[e]+"%")});var e=$("thought");if(e){var t="food";["food","bath","sleep","happy"].forEach(function(e){S.meters[e]<S.meters[t]&&(t=e)}),e.style.display="flex",e.textContent={food:"🍕",bath:"🛁",sleep:"😴",happy:"🧶"}[t]}}function applyRoom(){$("room").className="room-"+S.room}function applyLang(){document.documentElement.lang="ur"===S.lang?"ur":"en",document.documentElement.dir="ur"===S.lang?"rtl":"ltr";for(var e=document.querySelectorAll("[data-i18n]"),n=0;n<e.length;n++){var o=e[n].getAttribute("data-i18n");e[n].textContent=t(o)}$("langBtn").textContent="ur"===S.lang?"EN":"اردو";var a=$("helpList");a.innerHTML="",t("helpItems").forEach(function(e){var t=document.createElement("li");t.textContent=e,a.appendChild(t)}),renderGameTags(),"levels"===curScreen&&renderLevels(),"shop"===curScreen&&renderShop(curTab),"feed"===curScreen&&renderFoods()}var curScreen="splash";function show(e){stopGame();for(var t=document.querySelectorAll(".screen"),n=0;n<t.length;n++)t[n].classList.remove("active");$("scr-"+e).classList.add("active"),curScreen=e,$("topbar").style.display="splash"===e?"none":"flex","home"===e&&(renderMeters(),renderMilo(),applyRoom(),maybeDaily()),"play"===e&&renderGameTags(),window.scrollTo(0,0)}function hideModals(){["dailyModal","winModal","loseModal","helpModal"].forEach(function(e){$(e).classList.remove("show")})}function validSave(e){if(!e||"object"!=typeof e||"[object Object]"!==Object.prototype.toString.call(e))return!1;if("number"!=typeof e.coins||!isFinite(e.coins)||e.coins<0||e.coins>1e8)return!1;if(!e.meters||"object"!=typeof e.meters)return!1;for(var t=["food","bath","sleep","happy"],n=0;n<t.length;n++){var o=e.meters[t[n]];if("number"!=typeof o||!isFinite(o)||o<0||o>100)return!1}if(!e.progress||"object"!=typeof e.progress)return!1;for(var a=["bubble","memory","catch","mouse","fruit"],r=0;r<a.length;r++){var i=e.progress[a[r]];if(!i||"object"!=typeof i){if("mouse"===a[r]||"fruit"===a[r])continue;return!1}if("number"!=typeof i.unlocked||!isFinite(i.unlocked)||i.unlocked<1||i.unlocked>1e3)return!1;if(!i.stars||"object"!=typeof i.stars)return!1}return!!(void 0===e.owned||"object"==typeof e.owned&&e.owned)&&(!!(void 0===e.worn||"object"==typeof e.worn&&e.worn)&&(!(void 0!==e.room&&["sunny","beach","garden","candy","space","snow"].indexOf(e.room)<0)&&((void 0===e.lang||"en"===e.lang||"ur"===e.lang)&&(void 0===e.muted||"boolean"==typeof e.muted))))}function renderAll(){$("muteBtn").textContent=S.muted?"🔇":"🔊",syncMusicMute(),renderCoins(),renderMeters(),applyRoom(),renderMilo(),renderFoods(),renderShop(curTab),applyLang()}document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-go]"):null;t&&(sndTap(),show(t.getAttribute("data-go")))}),$("homeBtn").addEventListener("click",function(){sndTap(),hideModals(),show("home")}),$("helpBtn").addEventListener("click",function(){sndTap(),$("helpModal").classList.add("show")}),$("helpClose").addEventListener("click",function(){sndTap(),$("helpModal").classList.remove("show")}),$("muteBtn").addEventListener("click",function(){S.muted=!S.muted,save(),$("muteBtn").textContent=S.muted?"🔇":"🔊",syncMusicMute(),S.muted||(startMusic(),sndTap())}),$("langBtn").addEventListener("click",function(){S.lang="ur"===S.lang?"en":"ur",save(),applyLang(),sndTap()}),$("backupBtn").addEventListener("click",function(){sndTap(),save();try{var e=new Blob([JSON.stringify(S)],{type:"application/json"}),n=URL.createObjectURL(e),o=document.createElement("a");o.href=n,o.download="purrfect-pet-save.json",document.body.appendChild(o),o.click(),o.remove(),setTimeout(function(){URL.revokeObjectURL(n)},3e3),toast(t("backedUp"))}catch(e){toast(t("restoreBad"))}}),$("restoreBtn").addEventListener("click",function(){sndTap(),$("restoreFile").click()}),$("restoreFile").addEventListener("change",function(){var e=this.files&&this.files[0];if(this.value="",e){var n=new FileReader;n.onload=function(){var e;try{e=JSON.parse(n.result)}catch(e){return void toast(t("restoreBad"))}validSave(e)?(S=e,mergeSave(),S.coins=Math.floor(S.coins),save(),renderAll(),toast(t("restored")),sndWin()):toast(t("restoreBad"))},n.onerror=function(){toast(t("restoreBad"))},n.readAsText(e)}});var splashDone=!1;function leaveSplash(){splashDone||(splashDone=!0,show("home"))}$("playBtn").addEventListener("click",function(){ac(),startMusic(),sndWin(),leaveSplash()}),setTimeout(leaveSplash,2600);var lastPetSnd=0;function sparkle(e,t){var n=document.createElement("div");n.className="spark",n.textContent=t,n.style.left=30+40*Math.random()+"%",n.style.top="30%",e.appendChild(n),setTimeout(function(){n.remove()},550)}$("homeMilo").addEventListener("click",function(){bumpMeter("happy",3);var e=$("homeMilo");e.classList.remove("bounce"),e.offsetWidth,e.classList.add("bounce"),setMood("homeMilo","happy"),setTimeout(function(){setMood("homeMilo","normal")},700);var t=Date.now();t-lastPetSnd>2500?(sndMeow(),lastPetSnd=t):sndTap(),t-(S.lastPetCoin||0)>3e4&&(S.lastPetCoin=t,addCoins(2)),sparkle($("room"),"💛")}),setInterval(function(){for(var e in S.meters)S.meters[e]=Math.max(0,S.meters[e]-1);S.lastSeen=Date.now(),renderMeters(),save()},12e4);var FOODS=[{id:"apple",ic:"🍎",en:"Apple",ur:"سیب",price:0,food:10,happy:2},{id:"milk",ic:"🥛",en:"Milk",ur:"دودھ",price:0,food:12,happy:2},{id:"fish",ic:"🐟",en:"Fish",ur:"مچھلی",price:5,food:20,happy:4},{id:"cookie",ic:"🍪",en:"Cookie",ur:"بسکٹ",price:8,food:14,happy:10},{id:"pizza",ic:"🍕",en:"Pizza",ur:"پیزا",price:15,food:32,happy:6},{id:"cake",ic:"🎂",en:"Cake",ur:"کیک",price:25,food:42,happy:12}];function renderFoods(){var e=$("foodGrid");e.innerHTML="",FOODS.forEach(function(n){var o=document.createElement("div");o.className="card";var a=S.coins>=n.price;o.innerHTML='<div class="big">'+n.ic+'</div><div class="nm">'+("ur"===S.lang?n.ur:n.en)+'</div><div class="sub">+'+n.food+"% "+t("food")+'</div><button class="buyBtn'+(a?"":" cant")+'">'+(0===n.price?t("free"):"🪙 "+n.price)+"</button>",o.querySelector("button").addEventListener("click",function(){feedMilo(n)}),e.appendChild(o)})}function feedMilo(e){if(S.coins<e.price)return toast(t("notEnough")),void sndLose();e.price>0&&addCoins(-e.price),sndEat(),setMood("feedMilo","eat");var n=$("feedMilo").parentElement,o=document.createElement("div");o.className="flyFood",o.textContent=e.ic,o.style.left="10%",o.style.bottom="6%",n.appendChild(o),requestAnimationFrame(function(){o.style.left="46%",o.style.bottom="46%",o.style.transform="scale(.4)",o.style.opacity="0"}),setTimeout(function(){o.remove(),setMood("feedMilo","happy"),bumpMeter("food",e.food),bumpMeter("happy",e.happy),addCoins(2),sndCoin(),toast(t("yummy")),setTimeout(function(){setMood("feedMilo","normal")},800),renderFoods()},580)}var bathClicks=0;$("washBtn").addEventListener("click",function(){sndSplashSnd(),bathClicks++;for(var e=$("bathStage"),n=0;n<6;n++){var o=document.createElement("div");o.className="soapBub";var a=16+34*Math.random();o.style.width=a+"px",o.style.height=a+"px",o.style.left=18+60*Math.random()+"%",o.style.top=30+40*Math.random()+"%",e.appendChild(o),function(e){setTimeout(function(){e.remove()},1650)}(o)}var r=$("bathMilo");r.classList.remove("miloBounce"),r.offsetWidth,r.classList.add("miloBounce");var i=Math.min(100,20*bathClicks);$("bathProg").style.width=i+"%",$("bathProgPct").textContent=i+"%",bumpMeter("bath",20),bathClicks>=5&&(bathClicks=0,setMeter("bath",100),addCoins(2),sndCoin(),setMood("bathMilo","happy"),toast(t("clean")),setTimeout(function(){setMood("bathMilo","normal"),$("bathProg").style.width="0%",$("bathProgPct").textContent="0%",show("home")},1100))});var sleeping=!1;$("tuckBtn").addEventListener("click",function(){if(!sleeping){sleeping=!0,sndTap();var e=$("sleepStage");e.classList.add("dimRoom"),setMood("sleepMilo","sleep");for(var n=0;n<3;n++){var o=document.createElement("div");o.className="zzz",o.textContent="💤",o.style.right=14+6*n+"%",o.style.top=6+8*n+"%",o.style.animationDelay=.5*n+"s",e.appendChild(o)}var a=0,r=setInterval(function(){if(a+=4,$("sleepProg").style.width=Math.min(100,a)+"%",bumpMeter("sleep",4),a>=100){clearInterval(r),setMeter("sleep",100),addCoins(2),sndWin(),e.classList.remove("dimRoom");for(var n=e.querySelectorAll(".zzz"),o=0;o<n.length;o++)n[o].remove();setMood("sleepMilo","happy"),$("sleepHint").textContent=t("goodMorning"),setTimeout(function(){sleeping=!1,$("sleepProg").style.width="0%",$("sleepHint").textContent=t("sleepHint"),setMood("sleepMilo","normal"),show("home")},1300)}},160)}});var SHOP={food:[{id:"treat1",ic:"🍗",en:"Chicken Treat",ur:"چکن ٹریٹ",price:20,food:25,happy:8},{id:"treat2",ic:"🍦",en:"Ice Cream",ur:"آئس کریم",price:30,food:15,happy:20},{id:"treat3",ic:"🍔",en:"Burger",ur:"برگر",price:40,food:45,happy:10},{id:"treat4",ic:"🍩",en:"Donut",ur:"ڈونٹ",price:18,food:12,happy:14},{id:"spizza",ic:"🍕",en:"Pizza",ur:"پیزا",price:35,food:40,happy:12},{id:"scake",ic:"🍰",en:"Cake",ur:"کیک",price:45,food:30,happy:22}],clothes:[{id:"cap",slot:"hat",ic:"🧢",en:"Blue Cap",ur:"نیلی ٹوپی",price:30},{id:"party",slot:"hat",ic:"🎉",en:"Party Hat",ur:"پارٹی ٹوپی",price:45},{id:"crown",slot:"hat",ic:"👑",en:"Crown",ur:"تاج",price:120},{id:"bow",slot:"hat",ic:"🎀",en:"Pink Bow",ur:"گلابی بو",price:35},{id:"scarf",slot:"scarf",ic:"🧣",en:"Red Scarf",ur:"لال اسکارف",price:40},{id:"tie",slot:"scarf",ic:"👔",en:"Blue Tie",ur:"نیلی ٹائی",price:50},{id:"glasses",slot:"glasses",ic:"👓",en:"Glasses",ur:"چشمہ",price:35},{id:"starshades",slot:"glasses",ic:"🕶️",en:"Star Shades",ur:"ستارہ چشمہ",price:60},{id:"santa",slot:"hat",ic:"🎅",en:"Santa Hat",ur:"سانٹا ٹوپی",price:65},{id:"wizard",slot:"hat",ic:"🧙",en:"Wizard Hat",ur:"جادوگر ٹوپی",price:70},{id:"flowers",slot:"hat",ic:"🌸",en:"Flower Crown",ur:"پھولوں کا تاج",price:55},{id:"cape",slot:"scarf",ic:"🦸",en:"Superhero Cape",ur:"سپر ہیرو کیپ",price:90},{id:"heart",slot:"glasses",ic:"💗",en:"Heart Glasses",ur:"دل والا چشمہ",price:45}],toys:[{id:"ball",ic:"⚽",en:"Ball",ur:"گیند",price:25,happy:15},{id:"yarn",ic:"🧶",en:"Yarn Ball",ur:"اون کا گولا",price:20,happy:12},{id:"mouse",ic:"🐭",en:"Toy Mouse",ur:"کھلونا چوہا",price:35,happy:18},{id:"teddy",ic:"🧸",en:"Teddy",ur:"ٹیڈی",price:55,happy:25},{id:"car",ic:"🚗",en:"Toy Car",ur:"کھلونا گاڑی",price:40,happy:20},{id:"kite",ic:"🪁",en:"Kite",ur:"پتنگ",price:30,happy:16}],room:[{id:"sunny",ic:"☀️",en:"Sunny Room",ur:"دھوپ والا کمرہ",price:0},{id:"beach",ic:"🏖️",en:"Beach Room",ur:"ساحل والا کمرہ",price:60},{id:"garden",ic:"🌷",en:"Garden Room",ur:"باغ والا کمرہ",price:80},{id:"candy",ic:"🍭",en:"Candy Room",ur:"کینڈی کمرہ",price:100},{id:"space",ic:"🚀",en:"Space Room",ur:"خلائی کمرہ",price:150},{id:"snow",ic:"❄️",en:"Snow Room",ur:"برف والا کمرہ",price:120}]},curTab="food";function renderShop(e){var n=$("shopGrid");n.innerHTML="",SHOP[e].forEach(function(o){var a="room"===e?0===o.price||!!S.owned["room_"+o.id]:!!S.owned[o.id],r="clothes"===e&&S.worn[o.slot]===o.id,i="room"===e&&S.room===o.id,s=document.createElement("div");s.className="card";var l,c="";"food"===e?(l="🪙 "+o.price,S.coins<o.price&&(c=" cant")):a?"clothes"===e?(l=t(r?"remove":"wear"),c=r?" worn":" owned"):"toys"===e?(l=t("useIt"),c=" owned"):"room"===e&&(l=t(i?"applied":"apply"),c=i?" worn":" owned"):(l=t("buy")+" 🪙 "+o.price,S.coins<o.price&&(c=" cant")),s.innerHTML='<div class="big">'+o.ic+'</div><div class="nm">'+("ur"===S.lang?o.ur:o.en)+"</div>"+(a&&"food"!==e?'<div class="sub">'+t("owned")+"</div>":"")+'<button class="buyBtn'+c+'">'+l+"</button>",s.querySelector("button").addEventListener("click",function(){shopAction(e,o)}),n.appendChild(s)})}function shopAction(e,n){if("food"===e)return S.coins<n.price?(toast(t("notEnough")),void sndLose()):(addCoins(-n.price),sndEat(),bumpMeter("food",n.food),bumpMeter("happy",n.happy),setMood("shopMilo","eat"),toast(t("yummy")),setTimeout(function(){setMood("shopMilo","happy")},700),void renderShop(e));var o="room"===e?"room_"+n.id:n.id;if(!S.owned[o]&&n.price>0)return S.coins<n.price?(toast(t("notEnough")),void sndLose()):(addCoins(-n.price),S.owned[o]=!0,save(),sndCoin(),void renderShop(e));"clothes"===e?(S.worn[n.slot]=S.worn[n.slot]===n.id?null:n.id,save(),sndTap(),renderMilo()):"toys"===e?(sndPop(),bumpMeter("happy",n.happy),addCoins(2),setMood("shopMilo","happy"),sparkle($("shopMilo").parentElement,n.ic)):"room"===e&&(S.room=n.id,save(),sndTap(),applyRoom()),renderShop(e)}function todayStr(){var e=new Date;return e.getFullYear()+"-"+(e.getMonth()+1)+"-"+e.getDate()}function maybeDaily(){S.lastDaily!==todayStr()&&$("dailyModal").classList.add("show")}document.querySelectorAll(".tab").forEach(function(e){e.addEventListener("click",function(){sndTap(),document.querySelectorAll(".tab").forEach(function(e){e.classList.remove("on")}),e.classList.add("on"),renderShop(curTab=e.getAttribute("data-tab"))})}),$("claimBtn").addEventListener("click",function(){$("dailyModal").classList.remove("show"),S.lastDaily!==todayStr()&&(S.lastDaily=todayStr(),S.coins=(Number(S.coins)||0)+50,renderCoins(),save(),sndCoin(),sndWin(),toast("🎁 +50 🪙"))}),$("giftBtn").addEventListener("click",function(){sndTap(),S.lastDaily===todayStr()?toast(t("comeTomorrow")):$("dailyModal").classList.add("show")});var curGame="bubble",shownLevels=30,GAME_NAMES={bubble:"gBubble",memory:"gMemory",catch:"gCatch",mouse:"gMouse",fruit:"gFruit"};function renderGameTags(){["bubble","memory","catch","mouse","fruit"].forEach(function(e){var n=$("lvlTag-"+e);n&&(n.textContent=t("levelsWord")+" "+S.progress[e].unlocked)})}function renderLevels(){$("levelsTitle").textContent=t(GAME_NAMES[curGame])+" ⭐";var e=$("levelPath");e.innerHTML="";for(var n=S.progress[curGame],o=Math.min(1e3,Math.max(shownLevels,n.unlocked+5)),a=[0,52,78,52,0,-52,-78,-52],r=1;r<=o;r++){var i=document.createElement("div");i.className="lvlRow";var s=document.createElement("button");if(s.className="lvlBtn",s.style.transform="translateX("+a[(r-1)%8]+"px)",r<n.unlocked||n.stars[r]){var l=n.stars[r]||0;s.innerHTML=r+'<span class="stars">'+"★".repeat(l)+"☆".repeat(3-l)+"</span>",function(e){s.addEventListener("click",function(){startGame(curGame,e)})}(r)}else r===n.unlocked?(s.classList.add("current"),s.textContent=r,function(e){s.addEventListener("click",function(){startGame(curGame,e)})}(r)):(s.classList.add("locked"),s.textContent="🔒");i.appendChild(s),e.appendChild(i)}$("loadMoreBtn").style.display=o>=1e3?"none":"block";var c=e.querySelector(".lvlBtn.current");c&&setTimeout(function(){c.scrollIntoView({block:"center"})},60)}document.querySelectorAll(".gameCard").forEach(function(e){e.addEventListener("click",function(){sndTap(),curGame=e.getAttribute("data-game"),shownLevels=30,bumpMeter("happy",2),show("levels"),renderLevels()})}),$("loadMoreBtn").addEventListener("click",function(){sndTap(),shownLevels+=30,renderLevels()});var G=null;function stopGame(){G&&(G.raf&&cancelAnimationFrame(G.raf),G.timerIv&&clearInterval(G.timerIv),G.spawnIv&&clearInterval(G.spawnIv),G.hideTos&&G.hideTos.forEach(function(e){clearTimeout(e)}),G=null,document.removeEventListener("keydown",catchKeys),document.removeEventListener("keyup",catchKeysUp))}function eff(e){return Math.min(e,60)}function winCoins(e){return Math.min(10+e,50)}function starsFor(e){return e>=1.45?3:e>=1.15?2:1}function startGame(e,t){stopGame(),hideModals(),show("game");var n=$("playArea");n.innerHTML="","bubble"===e?startBubble(n,t):"memory"===e?startMemory(n,t):"mouse"===e?startMouse(n,t):"fruit"===e?startFruit(n,t):startCatch(n,t)}function finishWin(e){var n=G.game,o=G.level;stopGame();var a=S.progress[n];e>(a.stars[o]||0)&&(a.stars[o]=e),o>=a.unlocked&&a.unlocked<1e3&&(a.unlocked=o+1),o>=1e3&&(a.unlocked=1e3);var r=winCoins(o);S.coins+=r,renderCoins(),save(),bumpMeter("happy",10),sndWin(),$("winStars").innerHTML="★".repeat(e)+'<span class="off">'+"★".repeat(3-e)+"</span>",$("winCoins").textContent="🪙 +"+r+"  •  "+t("lvlDone").replace("{n}",o),G={game:n,level:o,done:!0},$("winModal").classList.add("show"),renderGameTags()}function finishLose(){var e=G.game,t=G.level;stopGame(),sndLose(),G={game:e,level:t,done:!0},$("loseModal").classList.add("show")}function startBubble(e,n){var o,a,r=eff(n);n<=1?(o=6,a=45):2===n?(o=8,a=40):(o=10+Math.round(1.2*(r-2)),a=30),G={game:"bubble",level:n,score:0,target:o,timeLeft:a,bubbles:[],last:0},$("gameHint").textContent=t("bubbleHint").replace("{t}",o),$("hudLabel").textContent="🫧 "+t("popped")+": 0 / "+o,$("hudExtra").textContent="⏱ "+a+"s",$("timeFill").style.width="100%";var i=["rgba(255,120,160,.45)","rgba(140,200,255,.5)","rgba(255,210,80,.5)","rgba(150,240,170,.5)","rgba(200,160,255,.5)"];function s(o){if(G&&"bubble"===G.game&&!(G.bubbles.length>14)){var a=document.createElement("div");a.className="popBubble";var s=46+30*Math.random();a.style.width=s+"px",a.style.height=s+"px",a.style.setProperty("--bc",i[Math.floor(Math.random()*i.length)]);var l=Math.max(12,e.clientWidth-s-12),c="number"==typeof o?o:e.clientHeight-s-4,d={el:a,x:10+Math.random()*(l-10),y:Math.max(4,Math.min(c,e.clientHeight-s-4)),sz:s,dir:-1,sp:(n<=2?36:55)+3.2*r+Math.random()*(n<=2?20:40),wob:6.28*Math.random()};a.style.left=d.x+"px",a.style.top=d.y+"px",a.addEventListener("pointerdown",function(n){if(n.preventDefault(),G&&"bubble"===G.game){var o=G.bubbles.indexOf(d);if(!(o<0)){G.bubbles.splice(o,1),a.remove(),G.score++,sndPop(),$("hudLabel").textContent="🫧 "+t("popped")+": "+G.score+" / "+G.target;e.getBoundingClientRect();var r=document.createElement("div");r.className="spark",r.textContent="✨",r.style.left=d.x+"px",r.style.top=d.y+"px",e.appendChild(r),setTimeout(function(){r.remove()},520),G.score>=G.target&&finishWin(starsFor(G.score/G.target))}}}),e.appendChild(a),G.bubbles.push(d)}}s(.3*e.clientHeight),s(.55*e.clientHeight),s(.78*e.clientHeight),G.spawnIv=setInterval(function(){s()},Math.max(320,(n<=2?600:750)-9*r));var l=0;G.raf=requestAnimationFrame(function t(n){if(G&&"bubble"===G.game){var o=Math.min(.05,(n-l)/1e3||0);l=n;for(var a=G.bubbles.length-1;a>=0;a--){var r=G.bubbles[a];r.y+=r.dir*r.sp*o,r.wob+=3*o;var i=Math.max(4,e.clientHeight-r.sz-4);r.y<=4?(r.y=4,r.dir=1):r.y>=i&&(r.y=i,r.dir=-1),r.el.style.top=r.y+"px",r.el.style.left=Math.max(2,Math.min(e.clientWidth-r.sz-2,r.x+8*Math.sin(r.wob)))+"px"}G.raf=requestAnimationFrame(t)}}),G.timerIv=setInterval(function(){G&&"bubble"===G.game&&(G.timeLeft-=.25,$("timeFill").style.width=Math.max(0,G.timeLeft/a*100)+"%",$("hudExtra").textContent="⏱ "+Math.ceil(G.timeLeft)+"s",G.timeLeft<=0&&(G.score>=G.target?finishWin(starsFor(G.score/G.target)):finishLose()))},250)}function startMemory(e,n){for(var o=n<=2?2:n<=5?3:n<=9?4:n<=14?6:8,a=45+12*o,r=["🐶","🐱","🦊","🐰","🐼","🦁","🐸","🐵"],i=[],s=0;s<o;s++)i.push(r[s],r[s]);for(var l=i.length-1;l>0;l--){var c=Math.floor(Math.random()*(l+1)),d=i[l];i[l]=i[c],i[c]=d}G={game:"memory",level:n,pairs:o,found:0,open:[],lock:!1,mistakes:0,timeLeft:a,duration:a},$("gameHint").textContent=t("memoryHint").replace("{t}",o),$("hudLabel").textContent="🃏 "+t("pairs")+": 0 / "+o,$("hudExtra").textContent="⏱ "+a+"s",$("timeFill").style.width="100%";var u=document.createElement("div");u.className="memGrid",u.style.gridTemplateColumns="repeat("+(o<=2?2:o<=3?3:4)+", 1fr)",e.appendChild(u),i.forEach(function(e){var n=document.createElement("button");n.className="memCard",n.textContent="🐾",n.setAttribute("data-face",e),n.addEventListener("click",function(){if(G&&"memory"===G.game&&!G.lock&&!n.classList.contains("open")&&!n.classList.contains("done")&&(sndTap(),n.classList.add("open"),n.textContent=e,G.open.push(n),2===G.open.length)){var o=G.open[0],a=G.open[1];if(o.getAttribute("data-face")===a.getAttribute("data-face")){if(o.classList.add("done"),a.classList.add("done"),G.open=[],G.found++,sndCoin(),$("hudLabel").textContent="🃏 "+t("pairs")+": "+G.found+" / "+G.pairs,G.found>=G.pairs){var r=1+G.timeLeft/G.duration*.6-.03*G.mistakes;finishWin(starsFor(Math.max(1,r)))}}else G.lock=!0,G.mistakes++,setTimeout(function(){G&&"memory"===G.game&&(o.classList.remove("open"),a.classList.remove("open"),o.textContent="🐾",a.textContent="🐾",G.open=[],G.lock=!1)},750)}}),u.appendChild(n)}),G.timerIv=setInterval(function(){G&&"memory"===G.game&&(G.timeLeft-=.25,$("timeFill").style.width=Math.max(0,G.timeLeft/G.duration*100)+"%",$("hudExtra").textContent="⏱ "+Math.ceil(G.timeLeft)+"s",G.timeLeft<=0&&finishLose())},250)}function startMouse(e,n){var o=eff(n),a=n<=1?5:5+Math.round(.45*o),r=n<=1?30:Math.max(20,30-Math.round(.15*o)),i=Math.max(380,(n<=1?1050:900)-11*o),s=Math.max(550,(n<=1?1900:1650)-20*o);G={game:"mouse",level:n,score:0,gold:0,target:a,timeLeft:r,duration:r,upMs:s,hideTos:[]},$("gameHint").textContent=t("mouseHint").replace("{t}",a),$("hudLabel").textContent="🐭 "+t("caught")+": 0 / "+a,$("hudExtra").textContent="⏱ "+r+"s",$("timeFill").style.width="100%";var l=document.createElement("div");l.className="holeGrid",e.appendChild(l);var c=[];function d(){for(var e=0;e<9;e++){var n=document.createElement("div");n.className="hole";var o=document.createElement("span");o.className="holeMouse",o.textContent="🐭",n.appendChild(o),function(e,n){e.addEventListener("pointerdown",function(o){if(o.preventDefault(),G&&"mouse"===G.game&&e.classList.contains("up")){var a=e.classList.contains("golden");e.classList.remove("up","golden","caught"),void e.offsetWidth,e.classList.add("caught"),G.score++,a?(G.gold++,addCoins(3),sndCoin()):(addCoins(1),sndPop()),bumpMeter("happy",2),$("hudLabel").textContent="🐭 "+t("caught")+": "+G.score+" / "+G.target,$("hudExtra").textContent="✨ "+t("goldCaught")+": "+G.gold;var r=document.createElement("div");r.className="spark",r.textContent=a?"🌟":"+1 🪙",r.style.left="38%",r.style.top="8%",e.appendChild(r),setTimeout(function(){r.remove()},520),G.score>=G.target&&finishWin(starsFor(1+G.timeLeft/G.duration*.6))}})}(n,o),l.appendChild(n),c.push(n)}}function u(){if(G&&"mouse"===G.game){var e=c.filter(function(e){return!e.classList.contains("up")});if(e.length){var n=e[Math.floor(Math.random()*e.length)],o=Math.random()<.12;n.classList.toggle("golden",o),n.classList.add("up");var a=setTimeout(function(){G&&"mouse"===G.game&&n.classList.remove("up","golden")},G.upMs*(0.85+0.3*Math.random()));G.hideTos.push(a)}}}d(),u(),setTimeout(u,450),G.spawnIv=setInterval(u,i),G.timerIv=setInterval(function(){G&&"mouse"===G.game&&(G.timeLeft-=.25,$("timeFill").style.width=Math.max(0,G.timeLeft/G.duration*100)+"%",G.timeLeft>5&&($("hudExtra").textContent="⏱ "+Math.ceil(G.timeLeft)+"s"),G.timeLeft<=0&&(G.score>=G.target?finishWin(starsFor(1)):finishLose()))},250)}function startFruit(e,n){var o=eff(n),a=n<=1?5:5+Math.round(.45*o),r=n<=1?30:Math.max(20,30-Math.round(.15*o)),i=Math.max(360,(n<=1?1000:920)-11*o);G={game:"fruit",level:n,score:0,target:a,timeLeft:r,duration:r,fruits:[],slicing:!1},$("gameHint").textContent=t("fruitHint").replace("{t}",a),$("hudLabel").textContent="🍉 "+t("sliced")+": 0 / "+a,$("hudExtra").textContent="⏱ "+r+"s",$("timeFill").style.width="100%";var s=["🍎","🍉","🍊","🍌"];function l(){if(G&&"fruit"===G.game&&!(G.fruits.length>=4+Math.floor(o/10))){var t=document.createElement("div");t.className="fruitItem",t.textContent=s[Math.floor(Math.random()*s.length)];var n=46+14*Math.random(),a={el:t,x:20+Math.random()*Math.max(40,e.clientWidth-40-n),y:e.clientHeight+16,sz:n,vx:(Math.random()-.5)*80,vy:-(560+3.5*o+90*Math.random())};t.style.fontSize=n+"px",t.style.left=a.x+"px",t.style.top=a.y+"px",e.appendChild(t),G.fruits.push(a)}}function c(px,py){if(G&&"fruit"===G.game)for(var o=G.fruits.length-1;o>=0;o--){var a=G.fruits[o],r=a.x+a.sz/2,i=a.y+a.sz/2,s=px-r,l=py-i;if(s*s+l*l<=(a.sz/2+16)*(a.sz/2+16)){G.fruits.splice(o,1),a.el.remove(),G.score++,addCoins(1),sndPop(),bumpMeter("happy",2),$("hudLabel").textContent="🍉 "+t("sliced")+": "+G.score+" / "+G.target;var d=document.createElement("div");d.className="spark",d.textContent="💦",d.style.left=a.x+"px",d.style.top=a.y+"px",e.appendChild(d),setTimeout(function(){d.remove()},520);if(G.score>=G.target)return void finishWin(starsFor(1+G.timeLeft/G.duration*.6))}}}function d(ev){var n=e.getBoundingClientRect();c(ev.clientX-n.left,ev.clientY-n.top)}e.onpointerdown=function(ev){G&&"fruit"===G.game&&(G.slicing=!0,d(ev))},e.onpointermove=function(ev){G&&"fruit"===G.game&&(ev.buttons>0||G.slicing)&&d(ev)},e.onpointerup=function(){G&&"fruit"===G.game&&(G.slicing=!1)},l(),setTimeout(l,350),G.spawnIv=setInterval(l,i);var u=0;G.raf=requestAnimationFrame(function t(n){if(G&&"fruit"===G.game){var o=Math.min(.05,(n-u)/1e3||0);u=n;for(var a=G.fruits.length-1;a>=0;a--){var r=G.fruits[a];r.vy+=950*o,r.x+=r.vx*o,r.y+=r.vy*o,r.el.style.left=r.x+"px",r.el.style.top=r.y+"px",r.y>e.clientHeight+70&&r.vy>0&&(r.el.remove(),G.fruits.splice(a,1))}G.raf=requestAnimationFrame(t)}}),G.timerIv=setInterval(function(){G&&"fruit"===G.game&&(G.timeLeft-=.25,$("timeFill").style.width=Math.max(0,G.timeLeft/G.duration*100)+"%",$("hudExtra").textContent="⏱ "+Math.ceil(G.timeLeft)+"s",G.timeLeft<=0&&(G.score>=G.target?finishWin(starsFor(1)):finishLose()))},250)}$("quitGameBtn").addEventListener("click",function(){sndTap(),stopGame(),show("levels"),renderLevels()}),$("nextLevelBtn").addEventListener("click",function(){if(G){var e=G.game,t=Math.min(1e3,G.level+1);$("winModal").classList.remove("show"),sndTap(),startGame(e,t)}}),$("replayBtn").addEventListener("click",function(){if(G){var e=G.game,t=G.level;$("winModal").classList.remove("show"),sndTap(),startGame(e,t)}}),$("retryBtn").addEventListener("click",function(){if(G){var e=G.game,t=G.level;$("loseModal").classList.remove("show"),sndTap(),startGame(e,t)}}),$("winLevelsBtn").addEventListener("click",function(){$("winModal").classList.remove("show"),sndTap(),show("levels"),renderLevels()}),$("loseLevelsBtn").addEventListener("click",function(){$("loseModal").classList.remove("show"),sndTap(),show("levels"),renderLevels()});var keyL=!1,keyR=!1;function catchKeys(e){"ArrowLeft"===e.key&&(keyL=!0),"ArrowRight"===e.key&&(keyR=!0)}function catchKeysUp(e){"ArrowLeft"===e.key&&(keyL=!1),"ArrowRight"===e.key&&(keyR=!1)}function startCatch(e,n){var o=eff(n),a=8+Math.round(.7*o);G={game:"catch",level:n,caught:0,target:a,lives:3,items:[],bx:0,last:0,elapsed:0},$("gameHint").textContent=t("catchHint").replace("{t}",a),$("hudLabel").textContent="🧺 "+t("caught")+": 0 / "+a,$("hudExtra").textContent="❤️❤️❤️",$("timeFill").style.width="100%";var r=document.createElement("div");function i(t){if(G&&"catch"===G.game){var n=e.getBoundingClientRect();G.bx=Math.max(30,Math.min(n.width-30,t-n.left))}}r.id="basket",r.textContent="🧺",e.appendChild(r),G.bx=e.clientWidth/2,r.style.left=G.bx+"px",e.onpointermove=function(e){(e.buttons||"touch"===e.pointerType)&&i(e.clientX)},e.onpointerdown=function(e){i(e.clientX)},document.addEventListener("keydown",catchKeys),document.addEventListener("keyup",catchKeysUp);var s=["🍎","🐟","🍕","🍪","🥛","🍓","🧀"];function l(t){if(G&&"catch"===G.game){var n=Math.random()<Math.min(.12+.005*o,.38),a=document.createElement("div");a.className="fallItem",a.textContent=n?"🗑️":s[Math.floor(Math.random()*s.length)];var r={el:a,x:16+Math.random()*(e.clientWidth-52),y:"number"==typeof t?t:-44,sp:120+4.5*o+60*Math.random(),trash:n};a.style.left=r.x+"px",a.style.top=r.y+"px",e.appendChild(a),G.items.push(r)}}l(6),l(-110),G.spawnIv=setInterval(function(){l()},Math.max(430,950-10*o));var c=0;G.raf=requestAnimationFrame(function n(o){if(G&&"catch"===G.game){var a=Math.min(.05,(o-c)/1e3||0);c=o,keyL&&(G.bx=Math.max(30,G.bx-340*a)),keyR&&(G.bx=Math.min(e.clientWidth-30,G.bx+340*a)),r.style.left=G.bx+"px";for(var i=e.clientHeight,s=G.items.length-1;s>=0;s--){var l=G.items[s];if(l.y+=l.sp*a,l.el.style.top=l.y+"px",l.y>i-78&&l.y<i-18&&Math.abs(l.x+18-G.bx)<52){if(l.el.remove(),G.items.splice(s,1),l.trash){if(G.lives--,sndLose(),$("hudExtra").textContent="❤️".repeat(Math.max(0,G.lives))+"🖤".repeat(3-Math.max(0,G.lives)),sparkle(e,"💥"),G.lives<=0)return void finishLose()}else if(G.caught++,sndPop(),$("hudLabel").textContent="🧺 "+t("caught")+": "+G.caught+" / "+G.target,$("timeFill").style.width=Math.max(0,100-G.caught/G.target*100)+"%",sparkle(e,"⭐"),G.caught>=G.target)return void finishWin(G.lives>=3?3:2===G.lives?2:1)}else l.y>i-38&&(l.el.remove(),G.items.splice(s,1))}G.raf=requestAnimationFrame(n)}})}$("muteBtn").textContent=S.muted?"🔇":"🔊",renderCoins(),renderMeters(),applyRoom(),renderMilo(),renderFoods(),renderShop("food"),applyLang(),document.addEventListener("pointerdown",function(){ac(),startMusic()},{once:!0});
+    </script>
+  </body>
+</html>
